@@ -22,18 +22,20 @@ endif
 cross-build:
 ifeq ($(GOARCH),arm64)
     ifeq ($(GOOS),linux) # linux/arm64
-		CC=aarch64-linux-musl-gcc CXX=aarch64-linux-musl-g++ CGO_LDFLAGS="-static" TAGS=musl $(MAKE) cli-builder
+	CC=aarch64-linux-musl-gcc CXX=aarch64-linux-musl-g++ CGO_LDFLAGS="-static" TAGS=musl $(MAKE) cli-builder
     else # darwin/arm64
-		$(MAKE) cli-builder
+	$(MAKE) cli-builder
     endif
-else
-    ifeq ($(GOOS),windows) # windows/amd64
-		CC=x86_64-w64-mingw32-gcc CXX=x86_64-w64-mingw32-g++ CGO_LDFLAGS="-fstack-protector -static" $(MAKE) cli-builder
-    else ifeq ($(GOOS),linux) # linux/amd64
-		CC=x86_64-linux-musl-gcc CXX=x86_64-linux-musl-g++ CGO_LDFLAGS="-static" TAGS=musl $(MAKE) cli-builder
-    else # darwin/amd64
-		$(MAKE) cli-builder
+else ifeq ($(GOOS),windows) # windows/amd64
+	CC=x86_64-w64-mingw32-gcc CXX=x86_64-w64-mingw32-g++ CGO_LDFLAGS="-fstack-protector -static" $(MAKE) cli-builder
+else ifeq ($(GOOS),linux) # linux/amd64 or linux/ppc64le
+    ifeq ($(GOARCH),ppc64le)
+	CC=powerpc64le-linux-musl-gcc CXX=powerpc64le-linux-musl-g++ CGO_LDFLAGS="-static" TAGS=musl $(MAKE) cli-builder
+    else # linux/amd64
+	CC=x86_64-linux-musl-gcc CXX=x86_64-linux-musl-g++ CGO_LDFLAGS="-static" TAGS=musl $(MAKE) cli-builder
     endif
+else # darwin/amd64
+	$(MAKE) cli-builder
 endif
 
 .PHONY: cli-builder

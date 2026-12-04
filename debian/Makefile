@@ -32,7 +32,7 @@ _space := $(_empty) $(empty)
 split_version := $(subst .,$(_space),$(CLI_VERSION))
 
 S390X_AVAILABLE := $(shell [ $(word 1,$(split_version)) -ge 4 ] && [ $(word 2,$(split_version)) -ge 59 ] && echo yes)
-
+PPC64LE_AVAILABLE :=  $(shell [ $(word 1,$(split_version)) -ge 4 ] && [ $(word 2,$(split_version)) -ge 59 ] && echo yes)
 all: install
 
 archive: install
@@ -72,6 +72,7 @@ install: apply-patches
 	version="_$${v}$(CLI_VERSION)"; if [[ $(word 1,$(split_version)) -ge 4 && $(word 2,$(split_version)) -ge 1 ]]; then version=""; fi; \
 	dirs="darwin_amd64 darwin_arm64 linux_amd64 linux_arm64"; \
 	if [[ -n "$(S390X_AVAILABLE)" ]]; then dirs="$${dirs} linux_s390x"; fi; \
+	if [[ -n "$(PPC64LE_AVAILABLE)" ]]; then dirs="$${dirs} linux_ppc64le"; fi; \
 	for dir in $${dirs}; do \
 		archive=confluent$${version}_$${dir}$${disableupdates}.tar.gz; \
 		curl -fs https://$${baseurl}/confluent-cli/archives/$(CLI_VERSION)/$${archive} -o $${archive}; \

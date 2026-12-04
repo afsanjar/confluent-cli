@@ -1,11 +1,24 @@
+version: 2
 project_name: confluent
 
-env:
-  - CGO_ENABLED=1
-  - GOEXPERIMENT=boringcrypto
-
 builds:
-  - binary: confluent
-    main: cmd/confluent/main.go
+  - id: confluent
+    binary: confluent
+    main: ./cmd/confluent/main.go
+    env:
+      - CGO_ENABLED=0
+    goos:
+      - linux
+      - darwin
+      - windows
+    goarch:
+      - amd64
+      - arm64
+      - ppc64le
+    ignore:
+      - goos: darwin
+        goarch: ppc64le
+      - goos: windows
+        goarch: ppc64le
     flags:
-      - -tags={{.Env.TAGS}}
+      - -tags={{ .Env.TAGS }}
