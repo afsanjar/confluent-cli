@@ -6,7 +6,7 @@ builds:
     binary: confluent
     main: ./cmd/confluent/main.go
     env:
-      - CGO_ENABLED=0
+      - CGO_ENABLED=1
     goos:
       - linux
       - darwin
